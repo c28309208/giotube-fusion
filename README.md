@@ -6,7 +6,7 @@ App nueva para Android TV y celulares que junta en una sola aplicación:
 - **Música**: MusicFlow (biblioteca, reproductor con ecualizador y descargas).
 
 Es un proyecto independiente. **No modifica ni reemplaza** a GioTube ni a MusicFlow:
-tiene su propio paquete (`app.giotube.fusion`), su propia versión (1.0.37) y se instala
+tiene su propio paquete (`app.giotube.fusion`), su propia versión (1.0.39) y se instala
 junto a las otras dos.
 
 Los proyectos originales no se tocaron:
@@ -77,6 +77,15 @@ Las dos secciones se comunican por estos archivos:
   sonaban unos segundos, el video seguía y el audio se quedaba mudo. Ahora se prefiere el AAC
   (mp4a, que sí trae `sidx`) y, si hay que usar un WebM, se entrega como archivo progresivo en vez
   de manifiesto DASH. Lo mismo arregla la imagen congelada de los VP9.
+- **El audio que se corta en videos largos (1.0.39)**: al pasar de 10 MB la descarga se pide por
+  trozos. Si YouTube cortaba un trozo y no se conocía el tamaño total, la app devolvía "fin de
+  datos" en silencio y el audio quedaba mudo a mitad del video. Ahora lanza error para que
+  ExoPlayer reintente desde donde quedó (6 reintentos en vez de 3).
+- **La licencia vencía antes de tiempo (1.0.39)**: el servidor puede mandar la fecha con
+  microsegundos y desfase (`2029-12-03T08:04:14.123456+00:00`), que el formato anterior no podía
+  leer; al no entenderla, la app usaba la fecha del token (7 días) y una renta de 3 años se veía
+  vencida. Ahora se normaliza la fecha y, además, nunca se guarda una fecha MÁS CORTA que la que
+  ya tenía la renta, ni se corta si el servidor contesta "expired" con la renta local vigente.
 - **La biblioteca del MusicFlow original no se pasa sola**, porque es otra app con otros datos.
 - **El motor de YouTube es NewPipeExtractor 0.27.1.** La 0.26.5 usaba los clientes ANDROID e IOS,
   y desde noviembre de 2026 YouTube les pide un poToken que ya no se puede generar: contestaba
