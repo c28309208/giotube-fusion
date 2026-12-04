@@ -40,7 +40,7 @@
     <h1>Videos y música<br>en <span>una sola app</span></h1>
     <p class="sub">YouTube sin anuncios, tu biblioteca de música, descargas y ecualizador. Todo en GioTube Fusion, para Android TV y celular.</p>
     <a class="download" href="GioTube-Fusion.apk" download>⬇ Descargar GioTube Fusion</a>
-    <div class="meta">Versión 1.0.40 · APK de 62 MB · Android 5 o superior (Música desde Android 8)</div>
+    <div class="meta">Versión 1.0.41 · APK de 62 MB · Android 5 o superior (Música desde Android 8)</div>
     <div>
       <a class="whatsapp" href="https://wa.me/525514153886?text=Hola%2C%20quiero%20activar%20mi%20plan%20de%20GioTube%20Fusion">💬 Activar por WhatsApp: 55 1415 3886</a>
     </div>
@@ -70,11 +70,12 @@
   </section>
 
   <div class="note">
-    <b>Novedad de la versión 1.0.39:</b> se arregla el audio que se cortaba en los videos largos.
-    Cuando la descarga pasa de 10 MB, si YouTube cortaba un trozo la app lo daba por terminado y
-    el audio se quedaba mudo; ahora reintenta en vez de rendirse. Además la licencia ya no se
-    vence antes de tiempo: si el servidor manda una fecha que no se puede leer, la app conserva
-    la fecha real de la renta en lugar de acortarla al token de 7 días.
+    <b>Novedad de la versión 1.0.41:</b> la app ya detecta cuando el audio se queda mudo con el
+    video todavía andando. Antes sólo avisaba si el decodificador decía haber llegado al final, así
+    que un corte en silencio dejaba el video corriendo y sin sonido para siempre. Ahora se anota la
+    última vez que el decodificador aceptó sonido y, si pasan más de 6 segundos con el video
+    reproduciéndose y la pista de audio elegida, se toma como corte y se reengancha el tramo solo;
+    si se repite, reintenta en vez de rendirse.
   </div>
 
   <div class="note">

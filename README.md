@@ -6,7 +6,7 @@ App nueva para Android TV y celulares que junta en una sola aplicación:
 - **Música**: MusicFlow (biblioteca, reproductor con ecualizador y descargas).
 
 Es un proyecto independiente. **No modifica ni reemplaza** a GioTube ni a MusicFlow:
-tiene su propio paquete (`app.giotube.fusion`), su propia versión (1.0.40) y se instala
+tiene su propio paquete (`app.giotube.fusion`), su propia versión (1.0.41) y se instala
 junto a las otras dos.
 
 Los proyectos originales no se tocaron:
@@ -86,6 +86,13 @@ Las dos secciones se comunican por estos archivos:
   leer; al no entenderla, la app usaba la fecha del token (7 días) y una renta de 3 años se veía
   vencida. Ahora se normaliza la fecha y, además, nunca se guarda una fecha MÁS CORTA que la que
   ya tenía la renta, ni se corta si el servidor contesta "expired" con la renta local vigente.
+- **El audio se quedaba mudo con el video andando (1.0.41)**: el aviso de «audio terminó» sólo
+  saltaba cuando el decodificador decía haber llegado al final de la pista. Si el audio se cortaba
+  en silencio, sin avisar, el video seguía y no había forma de recuperarlo. Ahora el decodificador
+  anota la última vez que aceptó un bloque de sonido y un vigilante (cada 5 s) compara: si el video
+  lleva 10 s reproduciéndose, la pista de audio está elegida y pasan más de 6 s sin recibir sonido,
+  se trata como corte y se reengancha el tramo. Además, después de varios avisos el reintento ya no
+  se rinde: espacia los intentos (20 s) y sigue recuperando el audio hasta el final.
 - **La biblioteca del MusicFlow original no se pasa sola**, porque es otra app con otros datos.
 - **El motor de YouTube es NewPipeExtractor 0.27.1.** La 0.26.5 usaba los clientes ANDROID e IOS,
   y desde noviembre de 2026 YouTube les pide un poToken que ya no se puede generar: contestaba
